@@ -10,7 +10,7 @@ Varies class instances are initialized and custom commands are registered with i
 These are as follows.
 
 * An instance of SQLScriptProvider (see SQLScriptProvider.ts for more details).
-** ttt
+- thhtt
 * Two individual instances of the LanguageClientWrapper class are initialized for the respective UCS languages (see client.ts for details on the LanguageClientWrapper class).
 * The varies **commands** listed in the package.json are registered here.
 * FoldingRangeProvider is registered for UCS:M using the CustomLanguageFoldingProvider class (see ucsmFoldingProvider.ts for more details).
