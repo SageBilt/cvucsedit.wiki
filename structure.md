@@ -20,6 +20,13 @@ This file contains the CustomLanguageFoldingProvider class which handles the fol
 
 ## SQLScriptProvider.ts
 
+## DatabaseFileSystemProvider.ts
+
+This file contains an instance of the DatabaseFileSystemProvider class which extends/implements a vscode.FileSystemProvider.
+The vscode.FileSystemProvider holds all the UCS code as virtual files.
+The class contains varies methods for reading, writing and state changes.
+
+
 ## SQLConnection.ts
 
 This file contains the SQLConnection class along with varies helper functions.
