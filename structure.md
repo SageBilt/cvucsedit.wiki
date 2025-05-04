@@ -10,4 +10,8 @@ Varies class instances are initialized and custom commands are registered with i
 
 Two individual instances of the LanguageClientWrapper class are initialized for the respective UCS languages (see client.ts for details on the LanguageClientWrapper class).
 
+The varies **commands** listed in the package.json are registered here.
+
+Also, a FoldingRangeProvider is registered for UCS:M using the CustomLanguageFoldingProvider class (see ucsmFoldingProvider.ts for more details).
+
 
