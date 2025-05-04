@@ -9,8 +9,7 @@ This file is the extension entry point and holds the **activate** function which
 Varies class instances are initialized and custom commands are registered with in this function.
 These are as follows.
 
-* An instance of SQLScriptProvider (see SQLScriptProvider.ts for more details).
-- thhtt
+* An instance of SQLScriptProvider which creates and bridges the UI and database components(see SQLScriptProvider.ts for more details).
 * Two individual instances of the LanguageClientWrapper class are initialized for the respective UCS languages (see client.ts for details on the LanguageClientWrapper class).
 * The varies **commands** listed in the package.json are registered here.
 * FoldingRangeProvider is registered for UCS:M using the CustomLanguageFoldingProvider class (see ucsmFoldingProvider.ts for more details).
