@@ -24,8 +24,12 @@ This file contains the CustomLanguageFoldingProvider class which handles the fol
 
 This file contains an instance of the DatabaseFileSystemProvider class which extends/implements a vscode.FileSystemProvider.
 The vscode.FileSystemProvider holds all the UCS code as virtual files.
-The class contains varies methods for reading, writing and state changes.
+The class contains varies methods for reading, writing and changing states.
 
+## referenceParser.ts
+
+This file contains the referenceParser class which extracting/parsing of references for JavaScript UCS's.
+The class uses the babel library to extract 
 
 ## SQLConnection.ts
 
@@ -36,7 +40,7 @@ The key methods in this class are the getPool method which makes the initial con
 
 ## client.ts
 
-This file contains the LanguageClientWrapper class which handles communication from to the custom language server (see server.ts).
+This file contains the LanguageClientWrapper class which handles communication from the client to the custom language server (see server.ts).
 The LanguageClientWrapper class handles the following.
 * Starting of the client
 * File events
