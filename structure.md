@@ -80,6 +80,7 @@ The LanguageClientWrapper class handles the following.
 
 This file holds the LanguageServer class and also initializes an instance which is automatically started when the extension starts.
 The LanguageServer handles the completion provider, hover provider, definitions and references (see capabilities in initialize method) for each supported languages. 
+
 To achieve this the LanguageServer class implements instances of ucsmLanguageHandler, ucsjsLanguageHandler & ucsmValidation. The LanguageHandler's the above capabilities respective to the specific language. The ucsmValidation handles syntax validation (error checking) for the UCS:M language.
 
 LanguageServer class also handles dynamicData which is sent from the clients both at startup and incrementally during document changes (JavaScript references).
@@ -89,13 +90,17 @@ LanguageServer class also handles dynamicData which is sent from the clients bot
 ## ucsmLanguageHandler.ts
 
 This file contains the ucsmLanguageHandler class which implements varies methods for adding items to the completion list and hover provider for the UCS:M language.
+
 It also provides basic symbol references using a symbolTable to store symbols and there locations in each UCS.
+
 Lists of language elements like keywords, functions, objects and variables etc are loaded into the class which are used for the completion list and hover provider.
 
 ## ucsjsLanguageHandler.ts
 
 This file contains the ucsjsLanguageHandler class which implements varies methods for adding items to the completion list and hover provider for the UCS:JS language.
+
 Lists of language elements like functions, objects, methods and properties etc are loaded into the class which are used for the completion list and hover provider.
+
 Library class and CVAsmManaged references are also stored and updated dynamically from the parent LanguageServer class.
 
 ## ucsmValidation.ts
@@ -105,7 +110,9 @@ Lists of language elements like functions, objects and control structures etc ar
 The class mainly handles UCS:M syntax but also handles context aware UCS:M expression in UCS:JS.
 
 The entry point for UCS:M validation is the validateUCSM function which iterates over the document checking each line for correct syntax.
-First control structures are checked like valid For Each statements (on the first line only), matching brackets and closed blocks like IF ELSE END IF.
+
+First control structures are checked like valid For Each statements (on the first line only), matching brackets and closed blocks like **IF ELSE END IF**.
+
 After this comparison and assignment statements are checked. This is done by breaking the statements into individual parts which are then in a Linea fashion. This is done in the EvalStatement function.
 
 
