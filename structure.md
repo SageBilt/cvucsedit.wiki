@@ -86,9 +86,27 @@ LanguageServer class also handles dynamicData which is sent from the clients bot
 
 **note :** Semantic Tokens still to be developed.
 
+## ucsmLanguageHandler.ts
 
+This file contains the ucsmLanguageHandler class which implements varies methods for adding items to the completion list and hover provider for the UCS:M language.
+It also provides basic symbol references using a symbolTable to store symbols and there locations in each UCS.
+Lists of language elements like keywords, functions, objects and variables etc are loaded into the class which are used for the completion list and hover provider.
 
+## ucsjsLanguageHandler.ts
 
+This file contains the ucsjsLanguageHandler class which implements varies methods for adding items to the completion list and hover provider for the UCS:JS language.
+Lists of language elements like functions, objects, methods and properties etc are loaded into the class which are used for the completion list and hover provider.
+Library class and CVAsmManaged references are also stored and updated dynamically from the parent LanguageServer class.
+
+## ucsmValidation.ts
+
+This file contains the ucsmValidation class which handles syntax validation (error checking) for the UCS:M language. 
+Lists of language elements like functions, objects and control structures etc are loaded into the class, used for the validation process.
+The class mainly handles UCS:M syntax but also handles context aware UCS:M expression in UCS:JS.
+
+The entry point for UCS:M validation is the validateUCSM function which iterates over the document checking each line for correct syntax.
+First, control structures are checked like valid For Each statements (on the first line only) and matching brackets and closed blocks like IF ELSE END IF.
+After this comparison and assignment statements are checked. This is done by breaking the statements into individual parts which are then in a Linea fashion.
 
 
 
