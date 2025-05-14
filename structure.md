@@ -38,7 +38,7 @@ This file contains the referenceParser class for extracting/parsing of reference
 The class uses the babel library to extract JavaScript library classes with their associated public methods and properties.
 The referenceParser class also handles call expressions to the JavaScript library classes which it stores as references for access later by the LanguageClientWrapper class to be sent to the language server.
 
-The referenceParser class also handles variable assignments to CVAsmManaged objects and stored as references for access later by the LanguageClientWrapper class to be sent to the language server.
+The referenceParser class also handles variable assignments to CVAsmManaged objects and stored them as references for access later by the LanguageClientWrapper class to be sent to the language server.
 
 ## SQLConnection.ts
 
@@ -55,7 +55,7 @@ This class is directly initialized by the extension and holds the following.
 * Adding and updating JavaScript references.
 * Opening a UCS
 * Saving a UCS
-* Loading Dynamic data from the Cabinet Vision SQL database (to be sent to the LSP after the extension has loaded).
+* Loading Dynamic data from the Cabinet Vision SQL database (to be sent to the language server after the extension has loaded).
 
 ## interfaces.ts
 
@@ -63,9 +63,10 @@ This file holds interface structures which are used throughout the extension.
 
 ## jsonDocCreator.ts
 
-This file holds varies functions for generating the system.json file as required. The system.json contains all the Cabinet Vision classes, constants, objects and parameters that are listed in the Cabinet Vision help files. The generateSystemVariables function passes the a plain text version of the parameters from the help files and formats it into a JSON structure. It also includes predefined JSON structures like functions, types, special objects and classes into the system.json file.
-This are generated as required by un-commentating the first line "initializeSystemJson();" in the activate function in the extension.ts file.
+This file holds varies functions for generating the system.json file as required. The system.json contains all the Cabinet Vision classes, constants, objects and parameters that are listed in the Cabinet Vision help files. The system.json file is referenced by the language server as an integral part of it's capabilities.
 
+The generateSystemVariables function passes the a plain text version of the parameters from the help files and formats it into a JSON structure. It also includes predefined JSON structures like functions, types, special objects and classes into the system.json file.
+This are generated as required by un-commentating the first line "initializeSystemJson();" in the activate function in the extension.ts file.
 
 
 ## client.ts
@@ -75,16 +76,16 @@ The LanguageClientWrapper class handles the following.
 * Starting of the client
 * File events
 * Sending of dynamic data (date that is sent to the server after the client has started)
-* Custom notifications like updating JS references.
+* Custom notifications like updating UCS:JS references.
 
 **Note :** each LanguageClientWrapper instances creates an output channel which can be used for debugging the language server from the output window in VS Code.
 
 ## server.ts
 
 This file holds the LanguageServer class and also initializes an instance which is automatically started when the extension starts.
-The LanguageServer handles the completion provider, hover provider, definitions and references (see capabilities in initialize method) for each supported languages. 
+The LanguageServer handles the completion provider, hover provider, definitions and references (see capabilities in initialize method) for each supported languages. It also handles validation (error checking) of the UCS:M language. 
 
-To achieve this the LanguageServer class implements instances of ucsmLanguageHandler, ucsjsLanguageHandler & ucsmValidation. The LanguageHandler's the above capabilities respective to the specific language. The ucsmValidation handles syntax validation (error checking) for the UCS:M language.
+To achieve this the LanguageServer class implements instances of ucsmLanguageHandler, ucsjsLanguageHandler & ucsmValidation classes. Each of the LanguageHandler classes add the above capabilities respective to the specific language. The ucsmValidation class handles syntax validation (error checking) for the UCS:M language.
 
 LanguageServer class also handles dynamicData which is sent from the clients both at startup and incrementally during document changes (JavaScript references).
 
@@ -94,7 +95,7 @@ LanguageServer class also handles dynamicData which is sent from the clients bot
 
 This file contains the ucsmLanguageHandler class which implements varies methods for adding items to the completion list and hover provider for the UCS:M language.
 
-It also provides basic symbol references using a symbolTable to store symbols and there locations in each UCS.
+It also provides basic symbol references using a symbolTable to store symbols and there locations in each UCS. This is used for references and definitions.
 
 Lists of language elements like keywords, functions, objects and variables etc are loaded into the class which are used for the completion list and hover provider.
 
@@ -104,7 +105,7 @@ This file contains the ucsjsLanguageHandler class which implements varies method
 
 Lists of language elements like functions, objects, methods and properties etc are loaded into the class which are used for the completion list and hover provider.
 
-Library class and CVAsmManaged references are also stored and updated dynamically from the parent LanguageServer class.
+Library class and CVAsmManaged references are also stored and updated dynamically from the parent LanguageServer class.These are is used for references and definitions.
 
 ## ucsmValidation.ts
 
@@ -116,7 +117,7 @@ The entry point for UCS:M validation is the validateUCSM function which iterates
 
 First control structures are checked like valid For Each statements (on the first line only), matching brackets and closed blocks like **IF ELSE END IF**.
 
-After this comparison and assignment statements are checked. This is done by breaking the statements into individual parts which are then in a Linea fashion. This is done in the EvalStatement function.
+After this comparison and assignment statements are checked. This is done by breaking the statements into individual parts which are then parsed in a Linea fashion. This is done in the EvalStatement function.
 
 
 
