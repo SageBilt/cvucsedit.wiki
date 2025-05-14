@@ -83,7 +83,7 @@ The LanguageClientWrapper class handles the following.
 ## server.ts
 
 This file holds the LanguageServer class and also initializes an instance which is automatically started when the extension starts.
-The LanguageServer handles the completion provider, hover provider, definitions and references (see capabilities in initialize method) for each supported languages. It also handles validation (error checking) of the UCS:M language. 
+The LanguageServer handles the completion provider, hover provider, definitions and references (see capabilities in initialize method) for each supported language. It also handles validation (error checking) for the UCS:M language. 
 
 To achieve this the LanguageServer class implements instances of ucsmLanguageHandler, ucsjsLanguageHandler & ucsmValidation classes. Each of the LanguageHandler classes add the above capabilities respective to the specific language. The ucsmValidation class handles syntax validation (error checking) for the UCS:M language.
 
@@ -115,11 +115,36 @@ The class mainly handles UCS:M syntax but also handles context aware UCS:M expre
 
 The entry point for UCS:M validation is the validateUCSM function which iterates over the document checking each line for correct syntax.
 
-First control structures are checked like valid For Each statements (on the first line only), matching brackets and closed blocks like **IF ELSE END IF**.
+First control structures are checked like valid For Each statements (on the first line only), then matching brackets and closed blocks like **IF ELSE END IF**.
 
 After this comparison and assignment statements are checked. This is done by breaking the statements into individual parts which are then parsed in a Linea fashion. This is done in the EvalStatement function.
 
+## JSON Language files
 
+### language-configuration-ucsm.json
+
+Language configuration file for UCS:M
+See [language-configuration-guide](https://code.visualstudio.com/api/language-extensions/language-configuration-guide) for more details.
+
+### ucsm.tmLanguage.json
+
+Textmate grammers for UCS:M
+See [contributes.grammars](https://code.visualstudio.com/api/references/contribution-points#contributes.grammars) for more details.
+
+### ucsm.snippets.json
+
+Snippets file for UCS:M
+See [Snippet Guide](https://code.visualstudio.com/api/language-extensions/snippet-guide) for more details.
+
+### ucsjs.tmLanguage.json
+
+Textmate grammers for UCS:JS
+See [contributes.grammars](https://code.visualstudio.com/api/references/contribution-points#contributes.grammars) for more details.
+
+### ucsjs.snippets.json
+
+Snippets file for UCS:JS
+See [Snippet Guide](https://code.visualstudio.com/api/language-extensions/snippet-guide) for more details.
 
 
 
