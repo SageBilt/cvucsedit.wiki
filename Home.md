@@ -3,3 +3,12 @@ Welcome to the cvucsedit wiki!
 This wiki is targeted at developers that wish to contribute to the development of this extension.
 If you are trying to find information about how to use this extension, please refer to the [readme](https://github.com/SageBilt/cvucsedit/blob/main/README.md) file.
 
+## configuring VS Code for development
+
+1. Make sure [node.js](https://nodejs.org/en) is installed.
+2. Install dependencies by running the below commands.
+> npm install mssql
+> npm install vscode-languageserver
+> npm install vscode-languageclient
+> npm install @babel/parser
+> npm install @babel/traverse
