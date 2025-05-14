@@ -15,7 +15,7 @@ If you are trying to find information about how to use this extension, please re
 - npm install @babel/parser
 - npm install @babel/traverse
 
-## understanding the code structure
+## Understanding the code structure
 
 See the [structure](https://github.com/SageBilt/cvucsedit/wiki/structure) page to get a fuller understanding of how the extension is put together.
 
