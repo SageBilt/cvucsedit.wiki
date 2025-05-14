@@ -89,6 +89,8 @@ To achieve this the LanguageServer class implements instances of ucsmLanguageHan
 
 LanguageServer class also handles dynamicData which is sent from the clients both at startup and incrementally during document changes (JavaScript references).
 
+See [Language Server Extension Guide](https://code.visualstudio.com/api/language-extensions/language-server-extension-guide) for my understanding of how a language server is put together.
+
 **note :** Semantic Tokens still to be developed.
 
 ## ucsmLanguageHandler.ts
@@ -129,7 +131,7 @@ See [language-configuration-guide](https://code.visualstudio.com/api/language-ex
 ### ucsm.tmLanguage.json
 
 Textmate grammers for UCS:M
-See [contributes.grammars](https://code.visualstudio.com/api/references/contribution-points#contributes.grammars) for more details.
+See [Syntax Highlight Guide](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) for more details.
 
 ### ucsm.snippets.json
 
@@ -139,7 +141,7 @@ See [Snippet Guide](https://code.visualstudio.com/api/language-extensions/snippe
 ### ucsjs.tmLanguage.json
 
 Textmate grammers for UCS:JS
-See [contributes.grammars](https://code.visualstudio.com/api/references/contribution-points#contributes.grammars) for more details.
+See [Syntax Highlight Guide](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) for more details.
 
 ### ucsjs.snippets.json
 
