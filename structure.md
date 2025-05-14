@@ -89,9 +89,11 @@ To achieve this the LanguageServer class implements instances of ucsmLanguageHan
 
 LanguageServer class also handles dynamicData which is sent from the clients both at startup and incrementally during document changes (JavaScript references).
 
+see [Programmatic Language Features](https://code.visualstudio.com/api/language-extensions/programmatic-language-features) for a complete understanding of language features in VS Code.
+
 See [Language Server Extension Guide](https://code.visualstudio.com/api/language-extensions/language-server-extension-guide) for my understanding of how a language server is put together.
 
-**note :** Semantic Tokens still to be developed.
+**note :** Semantic Tokens still to be developed. See [Semantic Highlight Guide](https://code.visualstudio.com/api/language-extensions/semantic-highlight-guide) for more details.
 
 ## ucsmLanguageHandler.ts
 
