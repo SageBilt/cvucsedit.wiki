@@ -101,12 +101,12 @@ Library class and CVAsmManaged references are also stored and updated dynamicall
 ## ucsmValidation.ts
 
 This file contains the ucsmValidation class which handles syntax validation (error checking) for the UCS:M language. 
-Lists of language elements like functions, objects and control structures etc are loaded into the class, used for the validation process.
+Lists of language elements like functions, objects and control structures etc are loaded into the class to be used for the validation process.
 The class mainly handles UCS:M syntax but also handles context aware UCS:M expression in UCS:JS.
 
 The entry point for UCS:M validation is the validateUCSM function which iterates over the document checking each line for correct syntax.
-First, control structures are checked like valid For Each statements (on the first line only) and matching brackets and closed blocks like IF ELSE END IF.
-After this comparison and assignment statements are checked. This is done by breaking the statements into individual parts which are then in a Linea fashion.
+First control structures are checked like valid For Each statements (on the first line only), matching brackets and closed blocks like IF ELSE END IF.
+After this comparison and assignment statements are checked. This is done by breaking the statements into individual parts which are then in a Linea fashion. This is done in the EvalStatement function.
 
 
 
