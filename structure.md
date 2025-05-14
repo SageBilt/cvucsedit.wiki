@@ -18,11 +18,17 @@ These are as follows.
 
 This file contains the CustomLanguageFoldingProvider class which handles the folding (collapse/expand) of control blocks like **If Else Then**.
 
-## SQLScriptProvider.ts
+## CustomLookupTree.ts
+
+This file contains two classes for handling the UCS lists UI elements.
+The first is the CustomTreeItem which extends/implements a vscode.TreeItem. Each instance of a CustomTreeItem acts as a link between the UI tree component and the associated UCS.
+The second is the LookupTreeDataProvider which implements a vscode.TreeDataProvider<CustomTreeItem>.
+This is parent object of the CustomTreeItem's and represents a UCS list.
+This contains varies methods for managing each UCS list like getting each item or filtering the list.
 
 ## DatabaseFileSystemProvider.ts
 
-This file contains an instance of the DatabaseFileSystemProvider class which extends/implements a vscode.FileSystemProvider.
+This file contains the DatabaseFileSystemProvider class which extends/implements a vscode.FileSystemProvider.
 The vscode.FileSystemProvider holds all the UCS code as virtual files.
 The class contains varies methods for reading, writing and changing states.
 
@@ -35,7 +41,27 @@ The class uses the babel library to extract
 
 This file contains the SQLConnection class along with varies helper functions.
 The SQLConnection class uses a mssql.ConnectionPool to connect to the Cabinet Vision SQL server database.
-The key methods in this class are the getPool method which makes the initial connection to the database and the ExecuteStatment method which is used externally to actually fetch data.
+The key methods in this class are the getPool method which makes the initial connection to the database and the ExecuteStatement method which is used externally to actually fetch data.
+
+## SQLScriptProvider.ts 
+
+This is the main data handling class which incorporates many of the different elements that make the up the extension. These include the Database connection (SQLConnection.ts), the DatabaseFileSystemProvider (which holds the UCS code in a virtual file system), the referenceParser and the LookupTreeDataProvider instances (UI UCS list components).
+This class is directly initialized by the extension and holds the following.
+* Extension commands
+* Language handler (used for setting the correct language when a UCS is opened).
+* Adding and updating JavaScript references.
+* Opening a UCS
+* Saving a UCS
+* Loading Dynamic data from the Cabinet Vision SQL database (to be sent to the LSP after the extension has loaded).
+
+## interfaces.ts
+
+This file holds interface structures which are used throughout the extension.
+
+## jsonDocCreator.ts
+
+This file holds varies functions for generating the system.json file as required. The system.json contains all the Cabinet Vision classes, constants, objects and parameters that are listed in the Cabinet Vision help files. The generateSystemVariables function passes the a plain text version of the parameters from the help files and formats it into a JSON structure. It also includes predefined JSON structures like functions, types, special objects and classes into the system.json file.
+This are generated as required by un-commentating the first line "initializeSystemJson();" in the activate function in the extension.ts file.
 
 
 ## client.ts
