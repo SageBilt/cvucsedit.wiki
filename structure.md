@@ -24,7 +24,7 @@ This file contains two classes for handling the UCS lists UI elements.
 The first is the CustomTreeItem which extends/implements a vscode.TreeItem. Each instance of a CustomTreeItem acts as a link between the UI tree component and the associated UCS.
 The second is the LookupTreeDataProvider which implements a vscode.TreeDataProvider<CustomTreeItem>.
 This is parent object of the CustomTreeItem's and represents a UCS list.
-This contains varies methods for managing each UCS list like getting each item or filtering the list.
+This contains varies methods for managing each UCS list and it's associated tree items. For example, getting each item or filtering the list.
 
 ## DatabaseFileSystemProvider.ts
 
@@ -34,8 +34,11 @@ The class contains varies methods for reading, writing and changing states.
 
 ## referenceParser.ts
 
-This file contains the referenceParser class which extracting/parsing of references for JavaScript UCS's.
-The class uses the babel library to extract 
+This file contains the referenceParser class for extracting/parsing of references for JavaScript UCS's.
+The class uses the babel library to extract JavaScript library classes with their associated public methods and properties.
+The referenceParser class also handles call expressions to the JavaScript library classes which it stores as references for access later by the LanguageClientWrapper class to be sent to the language server.
+
+The referenceParser class also handles variable assignments to CVAsmManaged objects and stored as references for access later by the LanguageClientWrapper class to be sent to the language server.
 
 ## SQLConnection.ts
 
