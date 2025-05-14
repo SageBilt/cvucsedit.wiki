@@ -7,13 +7,17 @@ If you are trying to find information about how to use this extension, please re
 
 1. Make sure [node.js](https://nodejs.org/en) is installed.
 2. Pull master branch from repo
-3. Install dependencies by running the below commands.
+3. create a new branch from master
+4. Install dependencies by running the below commands.
 - npm install mssql
 - npm install vscode-languageserver
 - npm install vscode-languageclient
 - npm install @babel/parser
 - npm install @babel/traverse
-4. create a new branch from master
+
+## understanding the code structure
+
+See the [structure](https://github.com/SageBilt/cvucsedit/wiki/structure) page to get a fuller understanding of how the extension is put together.
 
 ## Pushing commits
 In order to push commits back to the repo you will need to be added as a collaborator to have write access.
