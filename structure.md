@@ -64,6 +64,7 @@ This file holds varies functions for generating the system.json file as required
 This are generated as required by un-commentating the first line "initializeSystemJson();" in the activate function in the extension.ts file.
 
 
+
 ## client.ts
 
 This file contains the LanguageClientWrapper class which handles communication from the client to the custom language server (see server.ts).
@@ -72,6 +73,24 @@ The LanguageClientWrapper class handles the following.
 * File events
 * Sending of dynamic data (date that is sent to the server after the client has started)
 * Custom notifications like updating JS references.
+
+**Note :** each LanguageClientWrapper instances creates an output channel which can be used for debugging the language server from the output window in VS Code.
+
+## server.ts
+
+This file holds the LanguageServer class and also initializes an instance which is automatically started when the extension starts.
+The LanguageServer handles the completion provider, hover provider, definitions and references (see capabilities in initialize method) for each supported languages. 
+To achieve this the LanguageServer class implements instances of ucsmLanguageHandler, ucsjsLanguageHandler & ucsmValidation. The LanguageHandler's the above capabilities respective to the specific language. The ucsmValidation handles syntax validation (error checking) for the UCS:M language.
+
+LanguageServer class also handles dynamicData which is sent from the clients both at startup and incrementally during document changes (JavaScript references).
+
+**note :** Semantic Tokens still to be developed.
+
+
+
+
+
+
 
 
 
