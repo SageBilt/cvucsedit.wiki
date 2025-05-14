@@ -7,8 +7,8 @@ If you are trying to find information about how to use this extension, please re
 
 1. Make sure [node.js](https://nodejs.org/en) is installed.
 2. Install dependencies by running the below commands.
-> npm install mssql
-> npm install vscode-languageserver
-> npm install vscode-languageclient
-> npm install @babel/parser
-> npm install @babel/traverse
+- npm install mssql
+- npm install vscode-languageserver
+- npm install vscode-languageclient
+- npm install @babel/parser
+- npm install @babel/traverse
