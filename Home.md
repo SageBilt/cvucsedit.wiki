@@ -6,9 +6,16 @@ If you are trying to find information about how to use this extension, please re
 ## configuring VS Code for development
 
 1. Make sure [node.js](https://nodejs.org/en) is installed.
-2. Install dependencies by running the below commands.
+2. Pull master branch from repo
+3. Install dependencies by running the below commands.
 - npm install mssql
 - npm install vscode-languageserver
 - npm install vscode-languageclient
 - npm install @babel/parser
 - npm install @babel/traverse
+4. create a new branch from master
+
+## pushing commits
+In order to push commits back to the repo you will need to be added as a collaborator to have write access.
+The master branch is protected so commits cannot be pushed directly. Instead you should be making commits on a separate branch, pushing back to the repo and creating pull requests to have your changes merged into the master branch.
+For more details on pull requests, see [here](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). 
